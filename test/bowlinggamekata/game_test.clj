@@ -3,8 +3,18 @@
             [bowlinggamekata.core :refer :all])
   (:import [bowlinggamekata Game]))
 
-(deftest a-test
-  (testing "gutter game"
-    (let [game (new Game)]
-      (doseq [_ (range 20)] (.roll game 0))
-      (is (= 0 (.score game))))))
+(def game (atom nil))
+
+(defn with-game [f] (reset! game (new Game)) (f))
+
+(defn roll-many! [n pins] (doseq [_ (range n)] (.roll @game pins)))
+
+(deftest gutter-test
+  (testing "gutter game" (roll-many! 20 0) (is (= 0 (.score @game)))))
+
+
+(deftest all-ones-test
+  (testing "all-ones" (roll-many! 20 1) (is (= 20 (.score @game)))))
+
+
+(use-fixtures :once with-game)
