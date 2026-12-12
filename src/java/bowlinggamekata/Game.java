@@ -10,8 +10,18 @@ public class Game {
 
      public int score() {
       int score = 0;
-      for (int i = 0; i < rolls.length; i++) {
+      int i = 0;
+      for (int frame = 0; frame < 10; frame++) {
+        if (rolls[i] == 10) {
+          score += rolls[i + 1];
+          score += rolls[i + 2];
+        }
+        else if (rolls[i] + rolls[i + 1] == 10) {
+          score += rolls[i + 2];
+        } 
         score += rolls[i];
+        score += rolls[i + 1];
+        i+=2;
       }
       return score;
     }
