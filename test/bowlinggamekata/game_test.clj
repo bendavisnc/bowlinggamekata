@@ -31,7 +31,8 @@
     (roll-many! 16 0)
     (is (= 24 (.score @game)))))
 
-
+(deftest perfect-game-test
+  (testing "perfect game" (roll-many! 12 10) (is (= 300 (.score @game)))))
 
 
 
