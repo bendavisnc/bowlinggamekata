@@ -1,3 +1,12 @@
-(ns bowlinggamekata.core)
+(ns bowlinggamekata.core
+  (:require [orchestra.spec.test :as spec-test]
+            [bowlinggamekata.specs]
+            [bowlinggamekata.game :as game]))
 
-(defn foo "I don't do a whole lot." [x] (println x "Hello, World!"))
+;!zprint {:format :skip}
+(defn -main [& _]
+  (println ((game/roll-many 2 1)
+            {})))
+
+
+(spec-test/instrument)

@@ -5,5 +5,7 @@
             :url "https://www.eclipse.org/legal/epl-2.0/"}
   :source-paths ["src/clojure"]
   :java-source-paths ["src/java"]
-  :dependencies [[org.clojure/clojure "1.12.2"]]
+  :dependencies [[org.clojure/clojure "1.12.2"]
+                 [orchestra "2021.01.01-1"]
+                 [org.clojure/test.check "1.1.3"]]
   :repl-options {:init-ns bowlinggamekata.core})
