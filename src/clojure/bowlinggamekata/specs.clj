@@ -12,11 +12,11 @@
 (spec/def ::game-state-fn
   (spec/fspec :args (spec/cat :game-state
                               ::game-state)
-              :ret (spec/cat :game-state ::game-state
-                             :a any?)))
+              :ret  (spec/cat :game-state ::game-state
+                              :a          any?)))
 
 (spec/fdef game/roll
-  :args (spec/cat :pins
-                  ::pins)
-  :ret ::game-state-fn)
+ :args (spec/cat :pins
+                 ::pins)
+ :ret  ::game-state-fn)
 
