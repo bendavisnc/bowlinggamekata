@@ -1,22 +1,11 @@
-# bowlinggamekata
+# bowlinggamekata [![Build Status](https://github.com/bendavisnc/bowlinggamekata/actions/workflows/tests.yml/badge.svg)](https://github.com/bendavisnc/bowlinggamekata/actions/workflows/tests.yml) [![Build Status](https://github.com/bendavisnc/bowlinggamekata/actions/workflows/lintchecks.yml/badge.svg)](https://github.com/bendavisnc/bowlinggamekata/actions/workflows/lintchecks.yml)
 
-A Clojure library designed to ... well, that part is up to you.
+My attempt at a coding prompt for an api for keeping track of a bowling game score.
+The java version is based on the source reference.
+The clojure version is my own.
+
+Source reference: http://butunclebob.com/ArticleS.UncleBob.TheBowlingGameKata
 
 ## Usage
 
-FIXME
-
-## License
-
-Copyright © 2026 FIXME
-
-This program and the accompanying materials are made available under the
-terms of the Eclipse Public License 2.0 which is available at
-https://www.eclipse.org/legal/epl-2.0.
-
-This Source Code may also be made available under the following Secondary
-Licenses when the conditions for such availability set forth in the Eclipse
-Public License, v. 2.0 are satisfied: GNU General Public License as published by
-the Free Software Foundation, either version 2 of the License, or (at your
-option) any later version, with the GNU Classpath Exception which is available
-at https://www.gnu.org/software/classpath/license.html.
+`lein test`
