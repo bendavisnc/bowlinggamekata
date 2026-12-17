@@ -19,13 +19,19 @@
          frames 0]
     (if (>= frames 10)
       score-acc
-      (let [is-strike? (= 10 (first pins))
-            is-spare? (= 10
-                         (some-> (first pins)
-                                 (as-> a
-                                       (some-> (second pins)
-                                               (as-> b (+ a
-                                                          b))))))
+      (let [;; corner case guard for when the next two rolls are 0 and 10
+            ;; we don't want that to be a spare if it's actually the last
+            ;; half of one frame and the strike of the next
+            is-first-roll? (zero? (mod frames 1))
+            is-strike? (and is-first-roll? (= 10 (first pins)))
+            is-spare? (and is-first-roll?
+                           (= 10
+                              (some-> (first pins)
+                                      (as-> a
+                                            (some-> (second pins)
+                                                    (as-> b (+ a
+                                                                b)))))))
+
             ;; if it's a strike or a spare, consider the frame done and count the three latest rolls
             ;;   a strike counts itself, the roll after, and the roll after
             ;;   a spare counts itself (a and b) and the roll after

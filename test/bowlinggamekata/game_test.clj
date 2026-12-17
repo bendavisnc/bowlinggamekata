@@ -38,6 +38,70 @@
 (deftest perfect-game-test
   (testing "perfect game" (roll-many! 12 10) (is (= 300 (g/score @game)))))
 
+(deftest alternating-strike-spare-test
+  (testing "alternating strike spare"
+    (roll! 10)
+    (roll! 5)
+    (roll! 5)
+    (roll! 10)
+    (roll! 5)
+    (roll! 5)
+    (roll! 10)
+    (roll! 5)
+    (roll! 5)
+    (roll! 10)
+    (roll! 5)
+    (roll! 5)
+    (roll! 10)
+    (roll! 5)
+    (roll! 5)
+    (roll! 10)
+    (is (= 200 (g/score @game)))))
+
+(deftest alternating-spare-strike-test
+  (testing "alternating spare strike spare"
+    (roll! 5)
+    (roll! 5)
+    (roll! 10)
+    (roll! 5)
+    (roll! 5)
+    (roll! 10)
+    (roll! 5)
+    (roll! 5)
+    (roll! 10)
+    (roll! 5)
+    (roll! 5)
+    (roll! 10)
+    (roll! 5)
+    (roll! 5)
+    (roll! 10)
+    (roll! 5)
+    (roll! 5)
+    (is (= 200 (g/score @game)))))
+
+(deftest strike-ninth-frame-test
+  (testing "strike ninth frame"
+    (roll-many! 16 0)
+    (roll! 10)
+    (roll! 2)
+    (roll! 3)
+    (is (= 20 (g/score @game)))))
+
+
+
+
+
+
+
+(use-fixtures :each with-game)
+
+
+(spec-test/instrument)
+
+
+
+
+
 
 (use-fixtures :each with-game)
 

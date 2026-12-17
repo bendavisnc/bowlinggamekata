@@ -34,6 +34,55 @@
 (deftest perfect-game-test
   (testing "perfect game" (roll-many! 12 10) (is (= 300 (.score @game)))))
 
+(deftest alternating-strike-spare-test
+  (testing "alternating strike spare"
+    (.roll @game 10)
+    (.roll @game 5)
+    (.roll @game 5)
+    (.roll @game 10)
+    (.roll @game 5)
+    (.roll @game 5)
+    (.roll @game 10)
+    (.roll @game 5)
+    (.roll @game 5)
+    (.roll @game 10)
+    (.roll @game 5)
+    (.roll @game 5)
+    (.roll @game 10)
+    (.roll @game 5)
+    (.roll @game 5)
+    (.roll @game 10)
+    (is (= 200 (.score @game)))))
+
+(deftest alternating-spare-strike-test
+  (testing "alternating spare strike spare"
+    (.roll @game 5)
+    (.roll @game 5)
+    (.roll @game 10)
+    (.roll @game 5)
+    (.roll @game 5)
+    (.roll @game 10)
+    (.roll @game 5)
+    (.roll @game 5)
+    (.roll @game 10)
+    (.roll @game 5)
+    (.roll @game 5)
+    (.roll @game 10)
+    (.roll @game 5)
+    (.roll @game 5)
+    (.roll @game 10)
+    (.roll @game 5)
+    (.roll @game 5)
+    (is (= 200 (.score @game)))))
+
+(deftest strike-ninth-frame-test
+  (testing "strike ninth frame"
+    (roll-many! 16 0)
+    (.roll @game 10)
+    (.roll @game 2)
+    (.roll @game 3)
+    (is (= 20 (.score @game)))))
+
 
 
 (use-fixtures :each with-game)
